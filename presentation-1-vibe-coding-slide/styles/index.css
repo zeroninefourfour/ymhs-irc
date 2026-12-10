@@ -1,0 +1,1157 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Mono:wght@500;700&family=Inter:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Orbitron:wght@700;900&family=Oxanium:wght@500;600;700&family=Roboto+Mono:wght@500;700&display=swap');
+@import './chuni-deck.css';
+
+:root {
+  /* Transparent stage so global-bottom.vue looping video plays seamlessly behind all slides */
+  --chuni-stage-bg: transparent;
+
+  /* Core CHUNITHM Mate Palette (sampled 1:1 from native 1280x720 frames) */
+  --chuni-maroon: #8b2331;
+  --chuni-maroon-deep: #6b1824;
+  --chuni-magenta: #e6007e;
+  --chuni-pink-border: #d85c8a;
+  --chuni-yellow: #ffe600;
+  --chuni-gold: #ffb800;
+  --chuni-orange: #ff7a00;
+  --chuni-cyan: #25c5d9;
+  --chuni-green: #2fe64a;
+  --chuni-coral: #f5223d;
+  --chuni-tray: rgba(36, 36, 40, 0.92);
+  --chuni-tray-dark: rgba(24, 24, 28, 0.95);
+  --chuni-ink: #1e2026;
+  --chuni-muted: #5a5d66;
+
+  /* Motion Curves */
+  --chuni-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --chuni-ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --chuni-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Reset Slidev canvas to 16:9 full-bleed transparent stage */
+#slide-content,
+.slidev-page,
+.slidev-layout {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100%;
+  height: 100%;
+  background: var(--chuni-stage-bg) !important;
+  font-family: 'Noto Sans TC', sans-serif;
+  color: var(--chuni-ink);
+  overflow: hidden;
+  user-select: none;
+}
+
+#slidev-goto-dialog.-top-20 {
+  display: none !important;
+}
+
+/* Keep Slidev's hover toolbar clear of the bottom arcade touch slider at all scales */
+#slide-container > .bottom-0.left-0 {
+  bottom: calc(50px * var(--slidev-slide-scale, 1)) !important;
+  z-index: 70;
+}
+
+.chuni-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--chuni-stage-bg);
+}
+
+/* ==========================================================================
+   1. TOP HEADER BAR (1:1 crisp burgundy typography + hairlines, zero halo)
+   ========================================================================== */
+.chuni-header {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  right: 0;
+  height: 92px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 35;
+  pointer-events: none;
+  animation: chuni-header-drop 560ms var(--chuni-ease-out) 240ms both;
+}
+
+.chuni-header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.chuni-header-brand {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--chuni-maroon);
+  line-height: 1.1;
+}
+
+.chuni-header-rule {
+  width: 316px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(139, 35, 49, 0.15) 0%, #8b2331 15%, #8b2331 85%, rgba(139, 35, 49, 0.15) 100%);
+  margin: 3px 0 4px;
+}
+
+.chuni-header-title {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 33px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--chuni-maroon);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.chuni-header-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--chuni-maroon-deep);
+  margin-top: 3px;
+}
+
+/* TIME Countdown (1:1 crisp burgundy + divider line) */
+.chuni-time-box {
+  position: absolute;
+  right: 98px;
+  top: 0;
+  width: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chuni-time-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--chuni-maroon);
+  line-height: 1.1;
+}
+
+.chuni-time-rule {
+  width: 108px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(139, 35, 49, 0.2), #8b2331, rgba(139, 35, 49, 0.2));
+  margin: 3px 0 2px;
+}
+
+.chuni-time-num {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 0.96;
+  font-variant-numeric: tabular-nums;
+  color: var(--chuni-maroon);
+  letter-spacing: -0.02em;
+  transition: transform 140ms var(--chuni-ease-bounce);
+}
+
+.chuni-time-num.is-urgent {
+  color: #d50032;
+  animation: chuni-time-pulse 0.6s ease-in-out infinite;
+}
+
+.chuni-track-ribbon {
+  margin-top: 3px;
+  width: 86px;
+  height: 18px;
+  background: var(--chuni-maroon);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+}
+
+/* ==========================================================================
+   2. PLAYER MINI HUD (1:1 Metallic Bevel + Team Ribbon + Title + Rating)
+   ========================================================================== */
+.chuni-player-hud {
+  position: absolute;
+  left: 8px;
+  top: -2px;
+  width: 264px;
+  height: 76px;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f8 60%, #d9e2ef 100%);
+  border: 2.5px solid #9aa8c2;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 1.5px rgba(255, 255, 255, 0.85),
+    0 4px 12px rgba(20, 30, 55, 0.22);
+  display: grid;
+  grid-template-columns: 52px 1fr 48px;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.chuni-player-avatar {
+  background: linear-gradient(160deg, #1d2744, #4c64a8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  border-right: 1.5px solid #b8c4d9;
+}
+
+.chuni-player-avatar.is-right {
+  border-right: none;
+  border-left: 1.5px solid #b8c4d9;
+  background: linear-gradient(160deg, #162238, #355c7d);
+}
+
+.chuni-player-mid {
+  padding: 3px 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.chuni-player-team {
+  background: linear-gradient(90deg, #b71c3e 0%, #d8325a 55%, #b71c3e 100%);
+  color: #fff;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chuni-player-title-strip {
+  background: linear-gradient(180deg, #fffdf0 0%, #ffefaa 100%);
+  border: 1px solid #d4aa38;
+  border-radius: 2px;
+  font-size: 8.5px;
+  font-weight: 500;
+  color: #3d2800;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.chuni-player-title-scroll {
+  display: inline-block;
+  animation: chuni-scroll-title 9s linear infinite;
+}
+
+.chuni-player-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 0 2px;
+  border-bottom: 1px solid #d5dce8;
+}
+
+.chuni-player-lv {
+  font-size: 9px;
+  font-weight: 700;
+  color: #3b4254;
+}
+
+.chuni-player-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #161b26;
+  line-height: 1.1;
+}
+
+.chuni-player-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.chuni-player-rating {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #d500f9 0%, #ff6d00 45%, #00c853 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.chuni-class-emblem {
+  font-size: 8px;
+  font-weight: 900;
+  color: #7c4a00;
+  background: linear-gradient(180deg, #fff3b0, #e6b800);
+  border: 1px solid #a67c00;
+  border-radius: 2px;
+  padding: 0 4px;
+}
+
+/* ==========================================================================
+   3. BONUS BANNER (1:1 Swallowtail Ribbon + Gift NEW Badge + Cream Plaque)
+   ========================================================================== */
+.chuni-bonus-wrap {
+  position: absolute;
+  right: 48px;
+  top: 64px;
+  width: 222px;
+  perspective: 700px;
+  pointer-events: auto;
+  z-index: 38;
+}
+
+.chuni-bonus-card {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  animation: chuni-bonus-flip 6.4s ease-in-out infinite;
+}
+
+.chuni-bonus-face {
+  backface-visibility: hidden;
+  position: relative;
+  padding-top: 14px;
+}
+
+.chuni-bonus-face.is-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(180deg);
+}
+
+.chuni-bonus-ribbon {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  width: 146px;
+  height: 20px;
+  background: linear-gradient(90deg, #a8122d 0%, #d81b44 50%, #a8122d 100%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 22px;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  z-index: 2;
+}
+
+.chuni-bonus-ribbon.is-purple {
+  background: linear-gradient(90deg, #4a148c 0%, #8e24aa 50%, #4a148c 100%);
+}
+
+.chuni-bonus-gift {
+  position: absolute;
+  top: -6px;
+  left: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: #14121a;
+  border: 2px solid #ffffff;
+  color: #ff4fa3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+}
+
+.chuni-bonus-gift span {
+  font-size: 6.5px;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  margin-top: 1px;
+}
+
+.chuni-bonus-plaque {
+  background: #fffbe9;
+  border: 2px solid #c61e3c;
+  border-radius: 3px;
+  color: #b71c34;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 5px 8px 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+.chuni-bonus-plaque.is-purple {
+  border-color: #6a1b9a;
+  color: #5e1780;
+  background: #fbf4ff;
+}
+
+/* ==========================================================================
+   4. DOUBLE-FRAMED CHUNITHM MODAL (1:1 Razor-sharp White + Rose-Pink Hairline)
+   ========================================================================== */
+.chuni-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 14, 20, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: chuni-fade-in 360ms ease-out both;
+}
+
+.chuni-modal {
+  position: relative;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 3px solid #ffffff;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  animation: chuni-modal-in 300ms cubic-bezier(0.18, 0.88, 0.32, 1) both;
+}
+
+.chuni-modal-inner {
+  background: #ffffff;
+  border: 2px solid #d86898;
+  padding: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.chuni-modal-body {
+  padding: 16px 24px 18px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.chuni-modal-header {
+  width: 100%;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  margin: 0;
+  padding: 0 16px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.chuni-modal-header.is-md {
+  height: 53px;
+  font-size: 24.5px;
+}
+
+.chuni-modal-header.is-lg {
+  height: 41px;
+  font-size: 17px;
+}
+
+.chuni-modal-header.is-xl {
+  height: 51px;
+  font-size: 24.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.chuni-modal-header.variant-magenta {
+  background: linear-gradient(
+    90deg,
+    #fbd6e8 0%,
+    #e6007e 14%,
+    #e6007e 86%,
+    #fbd6e8 100%
+  );
+}
+
+.chuni-modal-header.variant-gold {
+  background: linear-gradient(
+    90deg,
+    #fff200 0%,
+    #f2761b 14%,
+    #f2761b 86%,
+    #fff200 100%
+  );
+}
+
+.chuni-modal-header.variant-navy {
+  background: linear-gradient(90deg, #1b2240 0%, #2d3b7a 50%, #1b2240 100%);
+  border-bottom: 2px solid #ffd600;
+}
+
+/* ==========================================================================
+   5. BOTTOM TOUCH SLIDER BAR (1:1 Neon Bottom-Up Glow + Diagonal Candy Stripes)
+   ========================================================================== */
+.chuni-slider-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  display: flex;
+  align-items: stretch;
+  z-index: 60;
+  background: transparent;
+  animation: chuni-slider-rise 480ms var(--chuni-ease-out) 480ms both;
+}
+
+.chuni-slider-pads {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 116px 0 92px;
+}
+
+.chuni-pad {
+  position: relative;
+  border: none;
+  box-sizing: border-box;
+  height: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: transform 110ms var(--chuni-ease-out), filter 120ms ease;
+  overflow: visible;
+  padding: 0 0 4px;
+}
+
+.chuni-pad.is-orbitron {
+  font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+  font-size: 14.8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.chuni-pad.is-oxanium {
+  font-family: 'Oxanium', 'Noto Sans TC', sans-serif;
+  font-size: 13.8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.chuni-pad.is-oxanium.is-compact {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.chuni-pad:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.chuni-pad:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.chuni-pad-glow {
+  position: absolute;
+  inset: -4px -8px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0) 76%);
+  pointer-events: none;
+  z-index: 1;
+  animation: chuni-pad-white-glow 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.chuni-pad.pad-magenta {
+  background: linear-gradient(to top, #e6007e 0%, rgba(255, 60, 165, 0.85) 55%, rgba(255, 60, 165, 0) 100%);
+}
+
+.chuni-pad.pad-coral {
+  background: linear-gradient(to top, #e61c38 0%, rgba(255, 76, 98, 0.88) 58%, rgba(255, 76, 98, 0) 100%);
+}
+
+.chuni-pad.pad-cyan {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 4px, transparent 4px 8px),
+    linear-gradient(to top, #17b3c9 0%, rgba(72, 212, 232, 0.85) 58%, rgba(72, 212, 232, 0) 100%);
+}
+
+.chuni-pad.pad-green {
+  background: linear-gradient(to top, #20d63f 0%, rgba(92, 240, 114, 0.85) 58%, rgba(92, 240, 114, 0) 100%);
+}
+
+.chuni-pad.pad-amber {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.28) 0 4px, transparent 4px 8px),
+    linear-gradient(to top, #f5c400 0%, rgba(255, 224, 72, 0.88) 60%, rgba(255, 224, 72, 0) 100%);
+  color: #ffffff;
+  font-size: 11.5px;
+}
+
+.chuni-pad.pad-ghost {
+  background:
+    repeating-linear-gradient(-45deg, rgba(160, 166, 180, 0.28) 0 4px, rgba(255, 255, 255, 0.35) 4px 8px),
+    linear-gradient(to top, rgba(210, 214, 224, 0.92) 0%, rgba(235, 238, 245, 0.72) 60%, rgba(255, 255, 255, 0) 100%);
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.chuni-chevron {
+  display: inline-block;
+  animation: chuni-chevron-pulse 1.1s ease-in-out infinite;
+}
+
+.chuni-credit-status {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #5a3a00,
+     1px -1px 0 #5a3a00,
+    -1px  1px 0 #5a3a00,
+     1px  1px 0 #5a3a00;
+}
+
+.chuni-badge-a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffca28, #f57c00);
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.chuni-badge-net-img {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. ANGLED TRAY & LIST (1:1 SEGA CHUNITHM MATE GEOMETRY)
+   ========================================================================== */
+.chuni-cat-ribbon {
+  position: absolute;
+  top: 106px;
+  left: 0;
+  right: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  z-index: 32;
+  animation: chuni-ribbon-in 420ms var(--chuni-ease-out) 40ms both;
+}
+
+.chuni-staff-lines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 17px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(60, 62, 70, 0.42) 0px,
+    rgba(60, 62, 70, 0.42) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.chuni-cat-pill {
+  position: relative;
+  z-index: 1;
+  height: 22px;
+  min-width: 104px;
+  padding: 0 14px;
+  background: #c1a366;
+  color: #261b0b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  border: 1px solid rgba(40, 30, 12, 0.35);
+}
+
+.chuni-cat-pill.is-active {
+  height: 28px;
+  min-width: 152px;
+  background: #55d6ff;
+  color: #0e1d36;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border: none;
+  border-top: 3px solid #ffe600;
+}
+
+.chuni-tray-shell {
+  position: absolute;
+  top: 106px;
+  left: 0;
+  right: 0;
+  bottom: 46px;
+  z-index: 25;
+  animation: chuni-tray-expand 460ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.chuni-tray-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.chuni-tray-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.chuni-tray-counter {
+  position: absolute;
+  left: 62px;
+  top: 44px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  z-index: 4;
+  font-variant-numeric: tabular-nums;
+}
+
+.chuni-tray-counter-cur {
+  font-size: 16.3px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.chuni-tray-counter-total {
+  font-size: 12.2px;
+  font-weight: 500;
+  color: #a9acb8;
+}
+
+.chuni-tray-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 344px;
+  align-items: start;
+  padding: 40px 76px 14px 148px;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.chuni-tray-content.is-list-only {
+  grid-template-columns: 1fr;
+  padding: 40px 44px 14px 148px;
+}
+
+.chuni-tray-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 16px;
+  gap: 10px;
+}
+
+.chuni-tray-row {
+  cursor: pointer;
+  transition: transform 180ms var(--chuni-ease-snap);
+}
+
+/* Active 2-layer pointed chevron (outer glowing yellow border + inner pure white polygon) */
+.chuni-active-outer {
+  position: relative;
+  width: 376px;
+  height: 62px;
+  padding: 3px;
+  background: #ffe600;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+  filter: drop-shadow(0 0 8px rgba(255, 230, 0, 0.85));
+  box-sizing: border-box;
+}
+
+.chuni-active-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 24px 0 14px;
+  gap: 11px;
+  box-sizing: border-box;
+}
+
+.chuni-active-badge {
+  width: 37px;
+  height: 37px;
+  background: #f0f2f7;
+  border: 1px solid #d0d4df;
+  color: #8b2331;
+  font-size: 14.3px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chuni-active-label {
+  font-size: 16.3px;
+  font-weight: 700;
+  color: #16181f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chuni-active-meta-tag {
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  background: #ffe100;
+  color: #1a1c22;
+  font-size: 9.7px;
+  font-weight: 700;
+  padding: 1px 12px 1px 14px;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+/* Inactive clean flat matte charcoal bar */
+.chuni-inactive-bar {
+  position: relative;
+  width: 336px;
+  height: 37px;
+  background: #35363c;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.34);
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 10px;
+  gap: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: background 140ms ease;
+}
+
+.chuni-inactive-bar:hover {
+  background: #42444d;
+}
+
+.chuni-inactive-badge {
+  width: 25px;
+  height: 25px;
+  background: #232429;
+  color: #b4b7c4;
+  font-size: 12.8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chuni-inactive-label {
+  font-size: 14.3px;
+  font-weight: 500;
+  color: #e2e4ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Flush-clipped corner NEW! triangle (authentic arcade corner ribbon) */
+.chuni-corner-new {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  background: #d5002b;
+  color: #ffffff;
+  font-size: 7.5px;
+  font-weight: 900;
+  padding: 4px 0 0 2px;
+  line-height: 1;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.chuni-corner-new.is-sm {
+  width: 26px;
+  height: 26px;
+  font-size: 6.5px;
+  padding: 3px 0 0 1px;
+}
+
+/* ==========================================================================
+   7. KEYFRAMES & SLIDEV CUSTOM TRANSITIONS
+   ========================================================================== */
+@keyframes chuni-scroll-title {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-110%); }
+}
+
+@keyframes chuni-header-drop {
+  0% { opacity: 0; transform: translateY(-18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chuni-slider-rise {
+  0% { opacity: 0; transform: translateY(100%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chuni-modal-in {
+  0% { opacity: 0; transform: scale(0.84); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes chuni-tray-expand {
+  0% { opacity: 0; transform: scale(0.52); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes chuni-ribbon-in {
+  0% { opacity: 0; transform: translateY(-14px) scaleX(0.92); }
+  100% { opacity: 1; transform: translateY(0) scaleX(1); }
+}
+
+@keyframes chuni-wipe-center {
+  0% { opacity: 0; clip-path: inset(0 50% 0 50%); transform: scale(0.94); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+
+@keyframes chuni-shockwave-ring {
+  0% { opacity: 0; transform: scale(0.12); border-width: 44px; filter: blur(4px); }
+  22% { opacity: 0.95; transform: scale(0.55); border-width: 34px; filter: blur(8px); }
+  75% { opacity: 0.65; transform: scale(1.45); border-width: 14px; filter: blur(12px); }
+  100% { opacity: 0; transform: scale(1.95); border-width: 2px; filter: blur(16px); }
+}
+
+@keyframes chuni-item-modal-burst {
+  0% { opacity: 0; transform: scale(0.56); filter: brightness(2.1); }
+  45% { opacity: 1; transform: scale(1.02); filter: brightness(1.35); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes chuni-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes chuni-chevron-pulse {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(3px); opacity: 0.55; }
+}
+
+@keyframes chuni-time-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes chuni-cursor-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(255, 230, 0, 0.55)); }
+  50% { filter: drop-shadow(0 0 14px rgba(255, 230, 0, 0.95)); }
+}
+
+@keyframes chuni-bonus-flip {
+  0%, 42% { transform: rotateX(0deg); }
+  50%, 92% { transform: rotateX(180deg); }
+  100% { transform: rotateX(360deg); }
+}
+
+@keyframes chuni-stamp-drop {
+  0% { opacity: 0; transform: scale(2.6) rotate(-24deg); }
+  65% { opacity: 1; transform: scale(0.9) rotate(-6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+}
+
+@keyframes chuni-x-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(235, 30, 50, 0.65)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 18px rgba(235, 30, 50, 0.95)); }
+}
+
+@keyframes chuni-o-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(45, 210, 80, 0.65)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 18px rgba(45, 210, 80, 0.95)); }
+}
+
+@keyframes chuni-ticket-flash {
+  0% { opacity: 0; transform: scale(0.2); }
+  35% { opacity: 1; transform: scale(1.35); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+
+@keyframes chuni-ticket-tear-left {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-22px, 4px) rotate(-11deg); }
+}
+
+@keyframes chuni-ticket-tear-right {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(28px, 10px) rotate(17deg); }
+}
+
+@keyframes chuni-slide-card-in {
+  0% { opacity: 0; transform: scale(0.88); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Normal Slidev page transition (measured from 60fps video: current scales UP & fades out; next scales UP from center & fades in, zero glow) */
+.chuni-zoom-enter-active {
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1) 140ms, opacity 280ms ease-out 140ms;
+}
+.chuni-zoom-leave-active {
+  transition: transform 260ms cubic-bezier(0.22, 0.78, 0.36, 1), opacity 240ms ease-out;
+}
+.chuni-zoom-enter-from {
+  opacity: 0;
+  transform: scale(0.78);
+}
+.chuni-zoom-leave-to {
+  opacity: 0;
+  transform: scale(1.16);
+}
+
+/* Normal in-slide card-to-card transition (e.g. announcements: 240ms scale-up fade-out -> 280ms center scale-up fade-in) */
+.chuni-card-enter-active {
+  transition: transform 280ms cubic-bezier(0.18, 0.88, 0.32, 1), opacity 240ms ease-out;
+}
+.chuni-card-leave-active {
+  transition: transform 240ms cubic-bezier(0.22, 0.78, 0.36, 1), opacity 220ms ease-out;
+}
+.chuni-card-enter-from {
+  opacity: 0;
+  transform: scale(0.84);
+}
+.chuni-card-leave-to {
+  opacity: 0;
+  transform: scale(1.16);
+}
+
+/* Reward / Item-Get ONLY glow transition (02:07 white-gold flash burst) */
+.chuni-glow-enter-active {
+  transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1), opacity 480ms ease-out, filter 720ms ease-out;
+}
+.chuni-glow-leave-active {
+  transition: transform 260ms cubic-bezier(0.22, 0.78, 0.36, 1), opacity 240ms ease-out;
+}
+.chuni-glow-enter-from {
+  opacity: 0;
+  transform: scale(0.62);
+  filter: brightness(1.95);
+}
+.chuni-glow-leave-to {
+  opacity: 0;
+  transform: scale(1.16);
+}
+
+@keyframes chuni-pad-white-glow {
+  0% { opacity: 0.95; transform: scale(0.72); filter: blur(2px); }
+  50% { opacity: 0.72; transform: scale(1.45); filter: blur(6px); }
+  100% { opacity: 0; transform: scale(2.15); filter: blur(12px); }
+}
+
+/* ==========================================================================
+   8. MARKDOWN TEMPLATE TYPOGRAPHY INSIDE CHUNI LAYOUTS
+   ========================================================================== */
+.chuni-md {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--chuni-ink);
+}
+.chuni-md h1,
+.chuni-md h2,
+.chuni-md h3 {
+  color: var(--chuni-maroon);
+  font-weight: 700;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+.chuni-md h2 { font-size: 18px; border-bottom: 1.5px solid rgba(139, 35, 49, 0.2); padding-bottom: 4px; }
+.chuni-md h3 { font-size: 15.5px; }
+.chuni-md p { margin: 0 0 10px; }
+.chuni-md ul,
+.chuni-md ol { margin: 0 0 10px; padding-left: 20px; }
+.chuni-md li { margin-bottom: 5px; }
+.chuni-md strong { font-weight: 700; color: var(--chuni-maroon-deep); }
+.chuni-md code {
+  background: #f2f4f8;
+  border: 1px solid #d8dde8;
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+}

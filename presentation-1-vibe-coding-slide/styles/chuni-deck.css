@@ -1,0 +1,455 @@
+/* ==========================================================================
+   CHUNITHM MATE 28-SLIDE DECK UTILITIES (Scaled 1920x1080 -> 980x551.25, s=0.5104)
+   ========================================================================== */
+
+/* Slide 1 Fullscreen Cover Center */
+.ck-cover-stage {
+  position: absolute;
+  inset: 0 0 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ck-cover-logo {
+  width: 441px;
+  height: 441px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.14));
+  animation: chuni-modal-in 420ms var(--chuni-ease-out) both;
+}
+
+/* Typography Scale (exact 980 / 1920 factor from Figma) */
+.ck-hero {
+  font-size: 65.3px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #000000;
+}
+
+.ck-xl {
+  font-size: 49px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #000000;
+}
+
+.ck-lg {
+  font-size: 32.7px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #000000;
+}
+
+.ck-md {
+  font-size: 24.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #000000;
+}
+
+.ck-22 {
+  font-size: 22.5px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: #000000;
+}
+
+.ck-body {
+  font-size: 20.4px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #000000;
+}
+
+.ck-sm {
+  font-size: 16.3px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #000000;
+}
+
+.ck-xs {
+  font-size: 14.3px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #000000;
+}
+
+.ck-note {
+  font-size: 12.2px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #000000;
+}
+
+/* Style Modifiers */
+.is-pink { color: #e6007e !important; }
+.is-red { color: #ff0000 !important; }
+.is-white { color: #ffffff !important; }
+.is-black { font-weight: 900 !important; }
+.is-bold { font-weight: 700 !important; }
+.is-medium { font-weight: 500 !important; }
+.is-underline { text-decoration: underline; text-underline-offset: 4px; }
+.is-center { text-align: center; }
+.is-mono { font-family: 'Roboto Mono', 'Noto Sans TC', monospace; }
+.is-fira { font-family: 'Fira Mono', 'Noto Sans TC', monospace; }
+.is-inter { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+
+/* Modal Content Wrappers */
+.ck-stack-center {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ck-list {
+  margin: 0;
+  padding-left: 1.25em;
+  list-style: disc;
+  text-align: left;
+}
+
+.ck-list > li {
+  margin-bottom: 4px;
+}
+
+.ck-olist {
+  margin: 0;
+  padding-left: 1.35em;
+  list-style: decimal;
+  text-align: left;
+}
+
+.ck-olist > li {
+  margin-bottom: 4px;
+}
+
+/* Flush 2-Column Split (Slides 4, 5, 21) */
+.ck-split-grid {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ck-split-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ck-split-body {
+  flex: 1;
+  min-height: 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ck-split-body.is-start {
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.ck-ego-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ck-ego-top {
+  padding: 8px 12px 6px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.ck-ego-bottom {
+  padding: 8px 12px 10px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* 3-Column Comparison & Install (Slides 6 & 7) */
+.ck-cols-3 {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+.ck-col-flush-body {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ck-compare-table {
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  border-collapse: collapse !important;
+  border-spacing: 0;
+  table-layout: fixed;
+  border: 0 !important;
+}
+
+.ck-compare-table tr {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.ck-compare-table thead th {
+  height: 48px;
+  padding: 0 10px !important;
+  border: 0 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff !important;
+  background: linear-gradient(
+    90deg,
+    #fbd6e8 0%,
+    #e6007e 14%,
+    #e6007e 86%,
+    #fbd6e8 100%
+  ) !important;
+}
+
+.ck-compare-table tbody td {
+  padding: 2px 8px !important;
+  border: 0 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+
+.ck-compare-table tbody tr.is-icons td {
+  height: 86px;
+  padding: 6px 8px 2px !important;
+}
+
+.ck-compare-table tbody tr.is-icons img {
+  display: block;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.ck-compare-table tbody tr.is-name td {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.ck-compare-table tbody tr.is-status td {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.ck-compare-table tbody tr.is-login td {
+  vertical-align: top !important;
+  padding: 4px 8px 14px !important;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #000000;
+}
+
+.ck-install-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 224px 323px 305px;
+  gap: 18px;
+  align-items: end;
+  justify-content: center;
+}
+
+.ck-col-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ck-icon-stage {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0 4px;
+}
+
+/* Annotated Screenshot Container + Overlays (Slides 7, 10, 18) */
+.ck-shot-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.ck-shot-wrap img {
+  display: block;
+}
+
+.ck-redact-black {
+  position: absolute;
+  background: #000000;
+}
+
+.ck-redact-gray {
+  position: absolute;
+  background: #d9d9d9;
+}
+
+.ck-win-badge {
+  position: absolute;
+  background: #ffffff;
+  color: #1e2026;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 4.4px;
+  font-weight: 500;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ck-s18-darkbox {
+  position: absolute;
+  background: #2c2c2c;
+}
+
+.ck-s18-label {
+  position: absolute;
+  color: #ffffff;
+  font-size: 32.7px;
+  font-weight: 700;
+  line-height: 1.24;
+  text-align: left;
+  pointer-events: none;
+}
+
+/* Floating Meme Stickers Over Modal Edge (Slides 12, 13, 14) */
+.ck-sticker {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* 3-Step Failure Flow (Slide 22) */
+.ck-flow-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px 0 12px;
+}
+
+.ck-flow-step {
+  font-size: 20.4px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #000000;
+  text-align: center;
+}
+
+.ck-flow-arrow {
+  width: 30px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #1e2026;
+}
+
+/* Tray ContentView Card (Slides 25-28) */
+.ck-tray-card {
+  width: 344px;
+  height: 344px;
+  background: #ffffff;
+  padding: 5.6px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  justify-self: end;
+}
+
+.ck-tray-card-inner {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #e6007e;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ck-tray-card-body {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.ck-tray-lead {
+  font-size: 23px;
+  font-weight: 900;
+  color: #e6007e;
+  text-align: center;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.ck-tray-bullets {
+  margin: 0;
+  padding-left: 22px;
+  list-style: disc;
+  font-size: 18.6px;
+  font-weight: 500;
+  line-height: 1.32;
+  color: #000000;
+}
+
+.ck-tray-bullets li {
+  margin-bottom: 4px;
+}
+
+.ck-tray-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.ck-tray-quote {
+  margin: auto 0;
+  font-size: 22.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #000000;
+  text-align: center;
+}
